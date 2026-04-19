@@ -1,0 +1,40 @@
+rate-limiter:
+  # Redis配置
+  redis:
+    mode: standalone
+    host: localhost
+    port: 6379
+    password: ""
+    timeout: 50
+    lettuce:
+      pool:
+        max-active: 50
+        max-idle: 20
+        min-idle: 5
+
+  # 规则匹配策略
+  match-strategy: ALL
+
+  # 降级配置
+  fallback:
+    enabled: true
+    local-limiter: true
+    local-capacity: 100
+    local-refill-rate: 10
+    final-strategy: PASS
+
+  # 熔断配置
+  circuit-breaker:
+    enabled: true
+    failure-threshold: 5
+    reset-timeout: 30000
+
+  # 性能配置
+  performance:
+    pipeline-enabled: true
+    pipeline-batch-size: 10
+    local-cache-enabled: true
+
+  # 响应配置
+  response:
+    include-key: false
